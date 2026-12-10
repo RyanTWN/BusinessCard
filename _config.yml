@@ -1,0 +1,6 @@
+# 給舊的 GitHub Pages 用：以下檔案不發布（Cloudflare 只發布 public/，不受影響）
+# 關閉 GitHub Pages 後可刪除此檔
+exclude:
+  - "LINKGOODS-素材包.md"
+  - README.md
+  - wrangler.jsonc

@@ -36,8 +36,8 @@ html { scroll-behavior: smooth; }
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: #1E293B center / cover no-repeat;
-  box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.5);
+  background: #FAF6EE center / cover no-repeat;
+  box-shadow: 0 0 0 1px rgba(244, 95, 67, 0.55);
 }
 
 .bp-eyebrow {
@@ -51,13 +51,13 @@ html { scroll-behavior: smooth; }
   margin: 8px 0 0;
   font-size: 40px;
   letter-spacing: 0.08em;
-  background: linear-gradient(135deg, #FBBF24, #34D399 55%, #60A5FA);
+  background: linear-gradient(135deg, #F45F43, #D9472E 45%, #252541);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 .bp-lead { margin: 6px 0 0; font-size: 18px; font-weight: 600; }
-.bp-intro { margin: 16px 0 0; color: #CBD5E1; font-size: 15px; line-height: 1.8; }
+.bp-intro { margin: 16px 0 0; color: #3F3E58; font-size: 15px; line-height: 1.8; }
 .bp-intro strong { color: var(--text); }
 
 .bp-senses {
@@ -73,7 +73,7 @@ html { scroll-behavior: smooth; }
   gap: 4px;
   padding: 10px 0;
   border-radius: 14px;
-  background: rgba(15, 23, 42, 0.5);
+  background: rgba(255, 255, 255, 0.7);
   border: 1px solid var(--border);
   color: var(--text);
   text-decoration: none;
@@ -81,7 +81,7 @@ html { scroll-behavior: smooth; }
   font-weight: 600;
 }
 .bp-senses a span { font-size: 22px; }
-.bp-senses a:hover, .bp-senses a:focus-visible { border-color: rgba(52, 211, 153, 0.6); outline: none; }
+.bp-senses a:hover, .bp-senses a:focus-visible { border-color: rgba(217, 71, 46, 0.55); outline: none; }
 
 .bp-section h2 {
   margin: 0 0 16px;
@@ -101,7 +101,7 @@ html { scroll-behavior: smooth; }
 .sense {
   padding: 16px;
   border-radius: 16px;
-  background: rgba(15, 23, 42, 0.5);
+  background: rgba(255, 255, 255, 0.7);
   border: 1px solid var(--border);
   scroll-margin-top: 16px;
 }
@@ -116,8 +116,8 @@ html { scroll-behavior: smooth; }
   align-items: center;
   justify-content: center;
   font-size: 22px;
-  background: rgba(52, 211, 153, 0.12);
-  border: 1px solid rgba(52, 211, 153, 0.35);
+  background: rgba(244, 95, 67, 0.08);
+  border: 1px solid rgba(217, 71, 46, 0.30);
 }
 .sense h3 { margin: 0; font-size: 17px; }
 .sense-head p { margin: 2px 0 0; font-size: 13px; color: var(--accent); }
@@ -133,7 +133,7 @@ html { scroll-behavior: smooth; }
   padding-left: 16px;
   font-size: 14px;
   line-height: 1.65;
-  color: #CBD5E1;
+  color: #3F3E58;
 }
 .sense li::before {
   content: "";
@@ -147,11 +147,11 @@ html { scroll-behavior: smooth; }
 }
 .sense-heart {
   border-color: rgba(245, 158, 11, 0.45);
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.08), rgba(15, 23, 42, 0.5));
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.08), rgba(255, 255, 255, 0.7));
 }
 .sense-heart .sense-icon { background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.45); }
-.sense-heart .sense-head p { color: #FBBF24; }
-.sense-heart li::before { background: #FBBF24; }
+.sense-heart .sense-head p { color: #B7791F; }
+.sense-heart li::before { background: #B7791F; }
 
 .steps {
   margin: 0;
@@ -193,7 +193,7 @@ html { scroll-behavior: smooth; }
   top: 36px;
   bottom: -12px;
   width: 2px;
-  background: rgba(52, 211, 153, 0.25);
+  background: rgba(217, 71, 46, 0.25);
 }
 .steps strong { font-size: 15px; }
 .steps span { font-size: 13px; color: var(--muted); line-height: 1.6; margin-top: 2px; }
@@ -201,7 +201,7 @@ html { scroll-behavior: smooth; }
 .fit li {
   padding: 12px 14px;
   border-radius: 12px;
-  background: rgba(15, 23, 42, 0.5);
+  background: rgba(255, 255, 255, 0.7);
   border: 1px solid var(--border);
   font-size: 14px;
   line-height: 1.6;

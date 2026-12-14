@@ -4,5 +4,7 @@
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./public"
-  }
+  },
+  // PR 預覽建置（npx wrangler preview）需要這個區塊，可留空
+  "previews": {}
 }

@@ -1,9 +1,9 @@
 /* 恆產基業頁面：以五感藍圖樣式為基礎，改用沉穩的金色調 */
 
-.hr-eyebrow { color: #FBBF24; }
+.hr-eyebrow { color: #B7791F; }
 
 .hr-title {
-  background: linear-gradient(135deg, #FDE68A, #F59E0B 50%, #34D399) !important;
+  background: linear-gradient(135deg, #D4A04A, #B7791F 50%, #7A4E12) !important;
   -webkit-background-clip: text !important;
   background-clip: text !important;
 }
@@ -22,7 +22,7 @@
   gap: 2px;
   padding: 12px 4px;
   border-radius: 14px;
-  background: rgba(15, 23, 42, 0.5);
+  background: rgba(255, 255, 255, 0.7);
   border: 1px solid var(--border);
   color: var(--text);
   text-decoration: none;
@@ -34,7 +34,7 @@
 .hr-stages i {
   align-self: center;
   font-style: normal;
-  color: #FBBF24;
+  color: #B7791F;
   font-size: 18px;
 }
 
@@ -42,8 +42,8 @@
 
 .stage-gold {
   border-color: rgba(245, 158, 11, 0.45);
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.08), rgba(15, 23, 42, 0.5));
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.08), rgba(255, 255, 255, 0.7));
 }
 .stage-gold .sense-icon { background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.45); }
-.stage-gold .sense-head p { color: #FBBF24; }
-.stage-gold li::before { background: #FBBF24; }
+.stage-gold .sense-head p { color: #B7791F; }
+.stage-gold li::before { background: #B7791F; }

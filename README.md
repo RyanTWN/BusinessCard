@@ -15,7 +15,7 @@ public/                 ← 只有這個資料夾會發布到網站
   index.html            名片頁（儲存聯絡人）
   config.js             ✅ 個人資料：要改資料就改這個檔案
   app.js / style.css    名片頁的程式與樣式
-  assets/avatar.jpg     頭像／Logo
+  assets/logo.png     頭像／Logo
   blueprint/            五感藍圖服務頁   → /blueprint/
   heritage/             恆產基業服務頁   → /heritage/
 LINKGOODS-素材包.md      LINKGOODS 後台文案（不會發布）
@@ -28,7 +28,7 @@ README.md               本說明（不會發布）
 修改引號 `""` 裡的文字後，按 **Commit changes**。約 1 分鐘後網站自動更新。
 
 - 不需要的欄位留空 `""`，就不會出現在頁面和名片上
-- 換頭像：進入 `public/assets`，上傳新圖並命名為 `avatar.jpg`
+- 換頭像：進入 `public/assets`，上傳新圖並命名為 `logo.png`
 - 可點擊的標籤寫成 `{ text: "#文字", url: "網址" }`
 - 服務頁的文案直接寫在 `public/blueprint/index.html`、`public/heritage/index.html` 裡
 

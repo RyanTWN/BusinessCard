@@ -41,9 +41,9 @@ window.CARD_CONFIG = {
   licenseNo: "",                       // 保險業務員登錄字號（上線前務必填寫）
 
   // ── 頭像 ──
-  // 把照片放到 assets/avatar.jpg（正方形、建議 600×600 以上）
+  // 把 LOGO／照片放到 assets/logo.png（正方形、建議 600×600 以上）
   // 會自動縮小後放進聯絡人照片；找不到檔案就顯示姓名縮寫
-  avatar: "assets/avatar.jpg",
+  avatar: "assets/logo.png",
 
   // ── 返回按鈕 ──
   backUrl: "",                         // 通常填你的 LINKGOODS 頁面

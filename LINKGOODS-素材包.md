@@ -13,7 +13,7 @@
 | 顯示名稱 | 中文＋品牌 | 黃冠維｜IRAIT Advisory |
 | 手機 | 09xx-xxx-xxx | 0988-600-814 |
 | Email | | irait.advisory@gmail.com |
-| LINE | 官方帳號 `@xxxx` 或個人 ID | @736mtiyo |
+| LINE | 官方帳號 `@xxxx` 或個人 ID | @844kpftx |
 | 保險登錄字號 | 業務員登錄證字號 | 【　】 |
 | 所屬公司 | 保險公司或保經代名稱 | 【　】 |
 | 頭像 | 正方形 1000×1000 px 以上、真人半身照、背景單純 | 【檔案】 |
@@ -86,10 +86,10 @@ AI 應用 × 智能家居 × 財務安全 × 恆產基業
 
 - **LINE 官方帳號，帶預填訊息**（推薦，客人點了直接傳訊給你）：
   ```
-  https://line.me/R/oaMessage/@736mtiyo/?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E9%A0%90%E7%B4%84%E5%85%8D%E8%B2%BB%E5%AE%B6%E5%BA%AD%E5%81%A5%E6%AA%A2
+  https://line.me/R/oaMessage/@844kpftx/?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E9%A0%90%E7%B4%84%E5%85%8D%E8%B2%BB%E5%AE%B6%E5%BA%AD%E5%81%A5%E6%AA%A2
   ```
   （預填文字為「你好，我想預約免費家庭健檢」）
-- **LINE 個人帳號**：`https://line.me/R/ti/p/@736mtiyo`
+- **LINE 個人帳號**：`https://line.me/R/ti/p/@844kpftx`
 - **Calendly / Google 日曆預約頁**：貼上你的預約頁網址
 - **Google 表單**：見第 6 節範本
 
@@ -97,7 +97,7 @@ AI 應用 × 智能家居 × 財務安全 × 恆產基業
 
 | 標題 | 連結 / 設定 |
 |---|---|
-| `💬 加入 LINE 諮詢` | `https://line.me/R/ti/p/@736mtiyo` |
+| `💬 加入 LINE 諮詢` | `https://line.me/R/ti/p/@844kpftx` |
 | `📇 儲存我的聯絡資訊` | 使用 LINKGOODS 的「電子名片 / 聯絡資訊」功能（若有），欄位見第 5 節 |
 | `📞 直接來電` | `tel:0988600814` |
 
@@ -137,12 +137,12 @@ AI 應用 × 智能家居 × 財務安全 × 恆產基業
 
 **各服務的 LINE 預填連結**：
 ```
-A: https://line.me/R/oaMessage/@736mtiyo/?text=%E6%83%B3%E4%BA%86%E8%A7%A3AI%E6%95%88%E7%8E%87%E5%8D%87%E7%B4%9A%E5%8C%85
-B: https://line.me/R/oaMessage/@736mtiyo/?text=%E6%83%B3%E4%BA%86%E8%A7%A3%E6%99%BA%E6%85%A7%E5%AE%89%E9%98%B2%E8%88%87%E9%95%B7%E7%85%A7%E5%AE%88%E8%AD%B7%E5%AE%85
-C: https://line.me/R/oaMessage/@736mtiyo/?text=%E6%83%B3%E9%A0%90%E7%B4%84%E4%BF%9D%E5%96%AE%E5%81%A5%E6%AA%A2
-D: https://line.me/R/oaMessage/@736mtiyo/?text=%E6%83%B3%E4%BA%86%E8%A7%A3%E5%AE%B6%E5%BA%AD%E8%B2%A1%E5%8B%99%E5%AE%89%E5%85%A8%E8%A6%8F%E5%8A%83
-E: https://line.me/R/oaMessage/@736mtiyo/?text=%E6%83%B3%E4%BA%86%E8%A7%A3%E4%BA%94%E6%84%9F%E8%97%8D%E5%9C%96%E6%99%BA%E6%85%A7%E5%AE%85%E8%A6%8F%E5%8A%83
-F: https://line.me/R/oaMessage/@736mtiyo/?text=%E6%83%B3%E4%BA%86%E8%A7%A3%E6%81%86%E7%94%A2%E5%9F%BA%E6%A5%AD%E8%A6%8F%E5%8A%83
+A: https://line.me/R/oaMessage/@844kpftx/?text=%E6%83%B3%E4%BA%86%E8%A7%A3AI%E6%95%88%E7%8E%87%E5%8D%87%E7%B4%9A%E5%8C%85
+B: https://line.me/R/oaMessage/@844kpftx/?text=%E6%83%B3%E4%BA%86%E8%A7%A3%E6%99%BA%E6%85%A7%E5%AE%89%E9%98%B2%E8%88%87%E9%95%B7%E7%85%A7%E5%AE%88%E8%AD%B7%E5%AE%85
+C: https://line.me/R/oaMessage/@844kpftx/?text=%E6%83%B3%E9%A0%90%E7%B4%84%E4%BF%9D%E5%96%AE%E5%81%A5%E6%AA%A2
+D: https://line.me/R/oaMessage/@844kpftx/?text=%E6%83%B3%E4%BA%86%E8%A7%A3%E5%AE%B6%E5%BA%AD%E8%B2%A1%E5%8B%99%E5%AE%89%E5%85%A8%E8%A6%8F%E5%8A%83
+E: https://line.me/R/oaMessage/@844kpftx/?text=%E6%83%B3%E4%BA%86%E8%A7%A3%E4%BA%94%E6%84%9F%E8%97%8D%E5%9C%96%E6%99%BA%E6%85%A7%E5%AE%85%E8%A6%8F%E5%8A%83
+F: https://line.me/R/oaMessage/@844kpftx/?text=%E6%83%B3%E4%BA%86%E8%A7%A3%E6%81%86%E7%94%A2%E5%9F%BA%E6%A5%AD%E8%A6%8F%E5%8A%83
 ```
 
 ### 3-4 區塊標題：`💡 實戰案例與知識分享`
@@ -194,7 +194,7 @@ F: https://line.me/R/oaMessage/@736mtiyo/?text=%E6%83%B3%E4%BA%86%E8%A7%A3%E6%81
 | 手機 | 0988600814 |
 | Email | irait.advisory@gmail.com |
 | 網站 | 【你的 LINKGOODS 頁面網址】 |
-| LINE | `https://line.me/R/ti/p/@736mtiyo` |
+| LINE | `https://line.me/R/ti/p/@844kpftx` |
 | 備註 | AI 應用・智能家居・財務安全・恆產基業｜保險登錄字號【　】 |
 
 若 LINKGOODS 沒有這個功能，可以改用「素材包＋自建補充頁」方案，由這個 repo 產生 `.vcf` 下載連結。
@@ -223,7 +223,7 @@ F: https://line.me/R/oaMessage/@736mtiyo/?text=%E6%83%B3%E4%BA%86%E8%A7%A3%E6%81
 
 | 平台 | 網址格式 |
 |---|---|
-| LINE | `https://line.me/R/ti/p/@736mtiyo` |
+| LINE | `https://line.me/R/ti/p/@844kpftx` |
 | Threads | `https://www.threads.net/@【帳號】` |
 | Instagram | `https://www.instagram.com/【帳號】` |
 | Facebook | `https://www.facebook.com/【帳號】` |

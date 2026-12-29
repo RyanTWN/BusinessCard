@@ -24,7 +24,7 @@ window.renderCardImage = function () {
     box.appendChild(document.querySelector(".card").cloneNode(true));
     document.body.appendChild(box);
     var origin = box.getBoundingClientRect();
-    var out = { height: Math.ceil(origin.height), texts: [], lines: [], svgs: [] };
+    var out = { height: Math.ceil(origin.height), texts: [], fills: [], lines: [], svgs: [] };
 
     function opacityOf(el) {
       var o = 1;
@@ -43,28 +43,45 @@ window.renderCardImage = function () {
         out.svgs.push({ xml: new XMLSerializer().serializeToString(svg), x: x, y: y, w: r.width, h: r.height });
         return;
       }
+      if (!/^(transparent|rgba\(.*, 0\))$/.test(cs.backgroundColor)) {
+        out.fills.push({ x: x, y: y, w: r.width, h: r.height, r: parseFloat(cs.borderTopLeftRadius) || 0, color: cs.backgroundColor });
+      }
       var top = parseFloat(cs.borderTopWidth), bottom = parseFloat(cs.borderBottomWidth);
       if (top) out.lines.push({ x: x, y: y, w: r.width, h: top, color: cs.borderTopColor });
       if (bottom) out.lines.push({ x: x, y: y + r.height - bottom, w: r.width, h: bottom, color: cs.borderBottomColor });
     });
 
     var walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT), node, range = document.createRange();
+    var nodes = [];
     while ((node = walker.nextNode())) {
-      if (!node.data.trim() || !node.parentElement.getClientRects().length) continue;
+      if (node.data.trim() && node.parentElement.getClientRects().length) nodes.push(node);
+    }
+    nodes.forEach(function (node) {
       var s = getComputedStyle(node.parentElement);
       var style = {
         font: s.fontWeight + " " + s.fontSize + " " + s.fontFamily,
         color: s.color,
         alpha: opacityOf(node.parentElement),
+        tabular: /tabular-nums/.test(s.fontVariantNumeric),
+        spacing: parseFloat(s.letterSpacing) || 0,
+        shadow: /^(rgba?\([^)]*\)) (\S+)px (\S+)px (\S+)px$/.exec(s.textShadow),
       };
+      // 用零寬探針量基線：中英文字體的上下緣不同，不能靠字框推算
+      var probe = document.createElement("span");
+      probe.style.cssText = "display:inline-block;width:0;height:0";
+      node.parentNode.insertBefore(probe, node);
+      var baseline = probe.getBoundingClientRect().bottom - origin.top, lineTop = null;
       var i = 0;
       for (var ch of node.data) {
         range.setStart(node, i);
         range.setEnd(node, (i += ch.length));
         var c = range.getBoundingClientRect();
-        if (ch.trim() && c.width) out.texts.push({ ch: ch, x: c.left - origin.left, y: c.top - origin.top, h: c.height, style: style });
+        if (!ch.trim() || !c.width) continue;
+        if (lineTop === null) lineTop = c.top;
+        else if (c.top - lineTop > c.height * 0.6) { baseline += c.top - lineTop; lineTop = c.top; }
+        out.texts.push({ ch: ch, x: c.left - origin.left, y: baseline, w: c.width, style: style });
       }
-    }
+    });
     box.remove();
     return out;
   }
@@ -86,7 +103,8 @@ window.renderCardImage = function () {
     });
   }
 
-  return Promise.all([loadImage("assets/hero.webp"), document.fonts ? document.fonts.ready : null]).then(function (ready) {
+  // 呼叫前先等 window.cardFontsReady()（fonts.js），字體才不會退回系統預設
+  return loadImage("assets/hero.webp").then(function (hero) {
     var m = measure();
     return Promise.all(m.svgs.map(function (s) {
       return loadImage("data:image/svg+xml;charset=utf-8," + encodeURIComponent(s.xml));
@@ -96,16 +114,33 @@ window.renderCardImage = function () {
       canvas.height = m.height * SCALE;
       var ctx = canvas.getContext("2d");
       ctx.scale(SCALE, SCALE);
-      paintBackground(ctx, ready[0], m.height);
+      paintBackground(ctx, hero, m.height);
       logos.forEach(function (img, i) { var s = m.svgs[i]; ctx.drawImage(img, s.x, s.y, s.w, s.h); });
+      m.fills.forEach(function (f) {
+        ctx.fillStyle = f.color;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(f.x, f.y, f.w, f.h, f.r); else ctx.rect(f.x, f.y, f.w, f.h);
+        ctx.fill();
+      });
       m.lines.forEach(function (l) { ctx.fillStyle = l.color; ctx.fillRect(l.x, l.y, l.w, l.h); });
-      m.texts.forEach(function (t) {
-        ctx.font = t.style.font;
-        ctx.fillStyle = t.style.color;
-        ctx.globalAlpha = t.style.alpha;
-        var f = ctx.measureText(t.ch);
-        var asc = f.fontBoundingBoxAscent, desc = f.fontBoundingBoxDescent;
-        ctx.fillText(t.ch, t.x, t.y + (t.h - asc - desc) / 2 + asc);
+      // 先畫全部陰影、再畫全部文字，後一個字的陰影才不會蓋到前一個字
+      [true, false].forEach(function (shadowPass) {
+        m.texts.forEach(function (t) {
+          var s = t.style, x = t.x;
+          if (shadowPass && !s.shadow) return;
+          ctx.font = s.font;
+          ctx.fillStyle = s.color;
+          ctx.globalAlpha = s.alpha;
+          ctx.shadowColor = shadowPass ? s.shadow[1] : "transparent";
+          if (shadowPass) {
+            ctx.shadowOffsetX = s.shadow[2] * SCALE; // 陰影不受 ctx.scale 影響
+            ctx.shadowOffsetY = s.shadow[3] * SCALE;
+            ctx.shadowBlur = s.shadow[4] * SCALE;
+          }
+          // Canvas 不支援 tabular-nums：把數字放在等寬格的中央
+          if (s.tabular && /\d/.test(t.ch)) x += Math.max(0, (t.w - s.spacing - ctx.measureText(t.ch).width) / 2);
+          ctx.fillText(t.ch, x, t.y);
+        });
       });
       return new Promise(function (resolve, reject) {
         canvas.toBlob(function (b) { b ? resolve(b) : reject(new Error("toBlob")); }, "image/jpeg", 0.9);

@@ -16,8 +16,7 @@
   <link rel="preload" as="image" href="assets/hero.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- media=print → all：字體載入慢時不擋住畫面 -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300..700&family=Noto+Serif+TC:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <!-- Google Fonts 由 fonts.js 載入：只抓名片實際用到的字，檔案小、換字體的閃爍最短 -->
   <link rel="stylesheet" href="card.css">
 </head>
 <body>
@@ -59,6 +58,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="config.js"></script>
+  <script src="fonts.js"></script>
   <script src="card-image.js"></script>
   <script src="app.js"></script>
 </body>

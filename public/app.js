@@ -264,8 +264,9 @@
   $("share").addEventListener("click", function () {
     var meta = document.querySelector('meta[property="og:url"]');
     var url = (meta && meta.content) || location.origin + "/";
+    var title = document.querySelector('meta[property="og:title"]');
     if (!navigator.share) { copyLink(url); return; }
-    navigator.share({ title: [shownName, C.brand || C.company].filter(Boolean).join(" "), url: url }).catch(function (e) {
+    navigator.share({ title: (title && title.content) || document.title, url: url }).catch(function (e) {
       // 使用者自己關掉選單，或選單已經開著，都不用處理
       if (e.name !== "AbortError" && e.name !== "InvalidStateError") copyLink(url);
     });

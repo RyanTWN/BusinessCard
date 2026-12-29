@@ -35,7 +35,7 @@
     if (i) {
       var sep = document.createElement("span");
       sep.className = "sep";
-      sep.textContent = "｜";
+      sep.textContent = C.sloganSep || "｜"; // 分隔符號可在 config.js 的 sloganSep 設定
       $("title").appendChild(sep);
     }
     var span = document.createElement("span");

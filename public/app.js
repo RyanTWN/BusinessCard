@@ -33,15 +33,22 @@
     if (i) {
       var sep = document.createElement("span");
       sep.className = "sep";
-      sep.textContent = "|";
+      sep.textContent = "｜";
       $("title").appendChild(sep);
     }
     var span = document.createElement("span");
     span.className = "nowrap";
-    span.textContent = part;
+    // [字] 放大上色，呼應官網首頁標題
+    part.split(/(\[[^\]]*\])/).forEach(function (seg) {
+      if (!seg) return;
+      var hit = /^\[(.*)\]$/.exec(seg);
+      var el = document.createElement(hit ? "em" : "span");
+      el.textContent = hit ? hit[1] : seg;
+      span.appendChild(el);
+    });
     $("title").appendChild(span);
   });
-  $("company").textContent = C.company || "";
+  $("company").textContent = C.brand || C.company || "";
   // 副標：每個項目不拆開，只在 × 處換行
   (C.tagline || "").split(/\s*×\s*/).forEach(function (part, i) {
     if (i) $("tagline").appendChild(document.createTextNode(" × "));
@@ -100,16 +107,11 @@
   footer.push("© " + new Date().getFullYear() + " " + (C.company || fullName || ""));
   $("footer").innerHTML = footer.map(escapeHtml).join("<br>");
 
-  // ---------- 3. 頭像（同時縮小成 vCard 用的 base64） ----------
+  // ---------- 3. 聯絡人照片（縮小成 vCard 用的 base64） ----------
   var photoB64 = "";
-  var avatarEl = $("avatar");
-  avatarEl.textContent = (C.firstName || fullName || "?").charAt(0);
-
   if (C.avatar) {
     var img = new Image();
     img.onload = function () {
-      avatarEl.style.backgroundImage = "url('" + C.avatar + "')";
-      avatarEl.textContent = "";
       try {
         var size = 256;
         var canvas = document.createElement("canvas");

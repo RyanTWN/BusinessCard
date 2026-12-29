@@ -201,6 +201,28 @@
 
   $("save").addEventListener("click", download);
 
+  // 存圖片：iOS 用分享選單的「儲存影像」存進相簿；其他裝置由 <a download> 直接下載
+  // 圖檔由 tools/render-card-image.js 產生，改名片內容後要重跑
+  var imageFile = null;
+  if (isIOS && navigator.canShare && window.File) {
+    // 先載好圖檔，點按時才能立刻開啟分享選單
+    fetch($("save-image").href)
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); })
+      .then(function (b) {
+        var f = new File([b], "IRAIT-card.jpg", { type: "image/jpeg" });
+        if (navigator.canShare({ files: [f] })) imageFile = f;
+      })
+      .catch(function () {});
+  }
+  $("save-image").addEventListener("click", function (e) {
+    if (!imageFile) {
+      if (!isIOS) toast("已下載名片圖片");
+      return;
+    }
+    e.preventDefault();
+    navigator.share({ files: [imageFile] }).catch(function () {});
+  });
+
   // ---------- 5. 工具 ----------
   var toastTimer;
   function toast(msg) {

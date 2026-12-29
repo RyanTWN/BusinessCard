@@ -7,6 +7,8 @@
   var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
   var fullName = (C.lastName || "") + (C.firstName || "");
+  // 頁面顯示用的姓名（config.js 的 displayName），通訊錄仍用 fullName
+  var shownName = C.displayName || fullName;
 
   // ---------- 1. App 內建瀏覽器處理 ----------
   // LINE：自動改用外部瀏覽器開啟（LINE 官方支援的參數）
@@ -24,8 +26,8 @@
   }
 
   // ---------- 2. 畫面填入 ----------
-  document.title = fullName ? "儲存聯絡人｜" + fullName : "儲存聯絡人";
-  $("name").textContent = fullName;
+  document.title = shownName ? "儲存聯絡人｜" + shownName : "儲存聯絡人";
+  $("name").textContent = shownName;
   $("en").textContent = C.englishName || "";
   // 標語（slogan）優先顯示；以 | 分段，每段不拆開換行
   var headline = C.slogan || C.title || "";

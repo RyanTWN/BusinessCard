@@ -10,6 +10,8 @@ window.CARD_CONFIG = {
   lastName: "黃",            // 姓
   firstName: "冠維",         // 名
   englishName: "",          // 英文名（選填，也會用在下載檔名）
+  // 名片頁上顯示的姓名（留空則顯示「姓＋名」）；存進通訊錄的姓名仍用上面的姓、名
+  displayName: "Maxie｜冠維",
 
   // ── 職稱與公司 ──
   brand: "壹念全域整合",               // 名片頁上顯示的品牌名（留空則改顯示 company）

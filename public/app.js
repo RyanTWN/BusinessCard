@@ -213,7 +213,7 @@
 
   $("save").addEventListener("click", download);
 
-  // 存圖片：card-image.js 依頁面當下內容即時產生。
+  // 下載：card-image.js 依頁面當下內容即時產生。
   // iOS 用分享選單的「儲存影像」存進相簿；其他裝置直接下載
   // 字體沒載入完成的圖不保留，下次點按會重畫
   window.loadCardFonts();
@@ -259,6 +259,22 @@
     toast("正在產生圖片…");
     prepareImage().then(saveImage).catch(function () { toast("圖片產生失敗，請改用手機截圖"); });
   });
+
+  // 分享：開啟手機內建的分享選單，分享名片網址；不支援的瀏覽器改為複製連結
+  $("share").addEventListener("click", function () {
+    var meta = document.querySelector('meta[property="og:url"]');
+    var url = (meta && meta.content) || location.origin + "/";
+    if (!navigator.share) { copyLink(url); return; }
+    navigator.share({ title: [shownName, C.brand || C.company].filter(Boolean).join(" "), url: url }).catch(function (e) {
+      // 使用者自己關掉選單，或選單已經開著，都不用處理
+      if (e.name !== "AbortError" && e.name !== "InvalidStateError") copyLink(url);
+    });
+  });
+  function copyLink(url) {
+    var fail = function () { toast("請複製連結分享：" + url); };
+    if (!navigator.clipboard) { fail(); return; }
+    navigator.clipboard.writeText(url).then(function () { toast("已複製名片連結，可貼到任何 App 分享"); }, fail);
+  }
 
   // ---------- 5. 工具 ----------
   var toastTimer;

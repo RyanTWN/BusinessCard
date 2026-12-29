@@ -27,11 +27,12 @@
 
   // ---------- 2. 畫面填入 ----------
   document.title = shownName ? "儲存聯絡人｜" + shownName : "儲存聯絡人";
-  // 姓名中的分隔線另外包起來，才能調細、調淡
+  // 姓名的分隔線與中文部分另外標記，樣式在 card.css
   shownName.split(/([｜|])/).forEach(function (part) {
     if (!part) return;
     var el = document.createElement("span");
     if (/^[｜|]$/.test(part)) el.className = "sep";
+    else if (/[\u4e00-\u9fff]/.test(part)) el.className = "zh";
     el.textContent = part;
     $("name").appendChild(el);
   });

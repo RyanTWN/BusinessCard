@@ -5,6 +5,12 @@
   "assets": {
     "directory": "./public"
   },
+  // 自訂網域：maxie.irait.win 為主網址；card.irait.win 保留（已印出的 QR／NFC 仍可用）
+  // 注意：這裡列出的網域會取代後台設定，兩個都要留著
+  "routes": [
+    { "pattern": "maxie.irait.win", "custom_domain": true },
+    { "pattern": "card.irait.win", "custom_domain": true }
+  ],
   // PR 預覽建置（npx wrangler preview）需要這個區塊，可留空
   "previews": {}
 }

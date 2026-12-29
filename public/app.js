@@ -68,7 +68,7 @@
   var contacts = [
     ["手機", C.phone, C.phone && "tel:" + C.phone],
     ["Email", C.email, C.email && "mailto:" + C.email],
-    ["LINE", C.lineUrl && "加入 LINE 好友", C.lineUrl],
+    ["LINE", C.lineUrl && ((C.lineUrl.match(/@[\w.-]+/) || [])[0] || "加入 LINE 好友"), C.lineUrl],
     ["網站", C.website && C.website.replace(/^https?:\/\//, "").replace(/\/$/, ""), C.website],
   ];
   contacts.forEach(function (c) {

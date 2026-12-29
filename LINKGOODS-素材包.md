@@ -12,7 +12,7 @@
 |---|---|---|
 | 顯示名稱 | 中文＋品牌 | 黃冠維｜IRAIT Advisory |
 | 手機 | 09xx-xxx-xxx | 0988-600-814 |
-| Email | | irait.advisory@gmail.com |
+| Email | | maxie@irait.win |
 | LINE | 官方帳號 `@xxxx` 或個人 ID | @844kpftx |
 | 保險登錄字號 | 業務員登錄證字號 | 【　】 |
 | 所屬公司 | 保險公司或保經代名稱 | 【　】 |
@@ -192,7 +192,7 @@ F: https://line.me/R/oaMessage/@844kpftx/?text=%E6%83%B3%E4%BA%86%E8%A7%A3%E6%81
 | 職稱 | 家庭科技與風險規劃顧問 |
 | 公司 | IRAIT Advisory |
 | 手機 | 0988600814 |
-| Email | irait.advisory@gmail.com |
+| Email | maxie@irait.win |
 | 網站 | 【你的 LINKGOODS 頁面網址】 |
 | LINE | `https://line.me/R/ti/p/@844kpftx` |
 | 備註 | AI 應用・智能家居・財務安全・恆產基業｜保險登錄字號【　】 |
@@ -228,7 +228,7 @@ F: https://line.me/R/oaMessage/@844kpftx/?text=%E6%83%B3%E4%BA%86%E8%A7%A3%E6%81
 | Instagram | `https://www.instagram.com/【帳號】` |
 | Facebook | `https://www.facebook.com/【帳號】` |
 | YouTube | `https://www.youtube.com/@【帳號】` |
-| Email | `mailto:irait.advisory@gmail.com` |
+| Email | `mailto:maxie@irait.win` |
 
 ---
 

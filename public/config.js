@@ -19,7 +19,7 @@ window.CARD_CONFIG = {
 
   // ── 聯絡方式 ──
   phone: "0988600814",                 // 手機，存入通訊錄用
-  email: "irait.advisory@gmail.com",
+  email: "maxie@irait.win",
   lineUrl: "https://line.me/R/ti/p/@844kpftx", // LINE 官方帳號或個人連結
   website: "https://card.irait.win",   // 網站網址，會存進對方通訊錄
 

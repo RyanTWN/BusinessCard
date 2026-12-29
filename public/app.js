@@ -203,26 +203,41 @@
 
   $("save").addEventListener("click", download);
 
-  // 存圖片：iOS 用分享選單的「儲存影像」存進相簿；其他裝置由 <a download> 直接下載
-  // 圖檔由 tools/render-card-image.js 產生，改名片內容後要重跑
-  var imageFile = null;
-  if (isIOS && navigator.canShare && window.File) {
-    // 先載好圖檔，點按時才能立刻開啟分享選單
-    fetch($("save-image").href)
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); })
-      .then(function (b) {
-        var f = new File([b], "IRAIT-card.jpg", { type: "image/jpeg" });
-        if (navigator.canShare({ files: [f] })) imageFile = f;
-      })
-      .catch(function () {});
+  // 存圖片：card-image.js 依頁面當下內容即時產生。
+  // iOS 用分享選單的「儲存影像」存進相簿；其他裝置直接下載
+  var imageBlob = null;
+  function prepareImage() {
+    return window.renderCardImage().then(function (b) { return (imageBlob = b); });
   }
-  $("save-image").addEventListener("click", function (e) {
-    if (!imageFile) {
-      if (!isIOS) toast("已下載名片圖片");
-      return;
+  function saveImage(blob) {
+    var name = "IRAIT-card.jpg";
+    if (isIOS && navigator.canShare && window.File) {
+      var file = new File([blob], name, { type: "image/jpeg" });
+      if (navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file] }).catch(function (e) {
+          if (e.name !== "AbortError") toast("無法開啟分享選單，請再點一次");
+        });
+        return;
+      }
     }
-    e.preventDefault();
-    navigator.share({ files: [imageFile] }).catch(function () {});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    toast("已下載名片圖片");
+  }
+  // 先畫好，iOS 點按時才能立刻開啟分享選單；網頁字體載入完成後重畫一次
+  window.addEventListener("load", function () { prepareImage().catch(function () {}); });
+  if (document.fonts && document.fonts.addEventListener) {
+    document.fonts.addEventListener("loadingdone", function () { prepareImage().catch(function () {}); });
+  }
+  $("save-image").addEventListener("click", function () {
+    if (imageBlob) { saveImage(imageBlob); return; }
+    prepareImage().then(saveImage).catch(function () { toast("圖片產生失敗，請改用手機截圖"); });
   });
 
   // ---------- 5. 工具 ----------

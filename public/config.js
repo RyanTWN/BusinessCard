@@ -30,10 +30,9 @@ window.CARD_CONFIG = {
   // 一般標籤寫 "#文字"；要能點擊的標籤寫 { text: "#文字", url: "網址" }
   tags: [
     "#AI應用開發",
-    "#智能家居規劃",
     "#資訊系統整合",
     { text: "#全方位財務安全規劃", url: "heritage/" },
-    { text: "#五感藍圖", url: "blueprint/" },
+    { text: "#智能家居五感藍圖", url: "blueprint/" },
   ],
 
   // ── 通訊錄備註（會寫進對方手機的聯絡人備註欄） ──

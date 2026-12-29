@@ -27,7 +27,16 @@
 
   // ---------- 2. 畫面填入 ----------
   document.title = shownName ? "儲存聯絡人｜" + shownName : "儲存聯絡人";
-  $("name").textContent = shownName;
+  // 姓名的分隔線、中文、英文分開標記，樣式在 card.css
+  shownName.split(/([｜|])/).forEach(function (part) {
+    if (!part) return;
+    var el = document.createElement("span");
+    if (/^[｜|]$/.test(part)) el.className = "sep";
+    else if (/[\u4e00-\u9fff]/.test(part)) el.className = "zh";
+    else el.className = "latin";
+    el.textContent = part;
+    $("name").appendChild(el);
+  });
   $("en").textContent = C.englishName || "";
   // 標語（slogan）優先顯示；以 | 分段，每段不拆開換行
   var headline = C.slogan || C.title || "";
@@ -40,7 +49,7 @@
     }
     var span = document.createElement("span");
     span.className = "nowrap";
-    // [字] 放大上色，呼應官網首頁標題
+    // [字] 上橘色
     part.split(/(\[[^\]]*\])/).forEach(function (seg) {
       if (!seg) return;
       var hit = /^\[(.*)\]$/.exec(seg);
@@ -75,7 +84,7 @@
   });
 
   var contacts = [
-    ["手機", C.phone, C.phone && "tel:" + C.phone],
+    ["手機", (C.phone || "").replace(/^(\d{4})(\d{3})(\d{3})$/, "$1-$2-$3"), C.phone && "tel:" + C.phone],
     ["Email", C.email, C.email && "mailto:" + C.email],
     ["LINE", C.lineUrl && ((C.lineUrl.match(/@[\w.-]+/) || [])[0] || "加入 LINE 好友"), C.lineUrl],
     ["網站", C.website && C.website.replace(/^https?:\/\//, "").replace(/\/$/, ""), C.website],
@@ -90,6 +99,7 @@
     label.className = "label";
     label.textContent = c[0];
     var val = document.createElement("span");
+    val.className = "value";
     val.textContent = c[1];
     a.appendChild(label);
     a.appendChild(val);
@@ -205,9 +215,21 @@
 
   // 存圖片：card-image.js 依頁面當下內容即時產生。
   // iOS 用分享選單的「儲存影像」存進相簿；其他裝置直接下載
-  var imageBlob = null;
+  // 字體沒載入完成的圖不保留，下次點按會重畫
+  window.loadCardFonts();
+  var imageBlob = null, preparing = null;
   function prepareImage() {
-    return window.renderCardImage().then(function (b) { return (imageBlob = b); });
+    if (!preparing) {
+      preparing = window.cardFontsReady().then(function (fontsOk) {
+        return window.renderCardImage().then(function (b) {
+          if (fontsOk) imageBlob = b;
+          return b;
+        });
+      });
+      var done = function () { preparing = null; };
+      preparing.then(done, done);
+    }
+    return preparing;
   }
   function saveImage(blob) {
     var name = "IRAIT-card.jpg";
@@ -215,7 +237,7 @@
       var file = new File([blob], name, { type: "image/jpeg" });
       if (navigator.canShare({ files: [file] })) {
         navigator.share({ files: [file] }).catch(function (e) {
-          if (e.name !== "AbortError") toast("無法開啟分享選單，請再點一次");
+          if (e.name !== "AbortError") toast("圖片準備好了，請再點一次");
         });
         return;
       }
@@ -230,13 +252,11 @@
     setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
     toast("已下載名片圖片");
   }
-  // 先畫好，iOS 點按時才能立刻開啟分享選單；網頁字體載入完成後重畫一次
+  // 先畫好，iOS 點按時才能立刻開啟分享選單
   window.addEventListener("load", function () { prepareImage().catch(function () {}); });
-  if (document.fonts && document.fonts.addEventListener) {
-    document.fonts.addEventListener("loadingdone", function () { prepareImage().catch(function () {}); });
-  }
   $("save-image").addEventListener("click", function () {
     if (imageBlob) { saveImage(imageBlob); return; }
+    toast("正在產生圖片…");
     prepareImage().then(saveImage).catch(function () { toast("圖片產生失敗，請改用手機截圖"); });
   });
 

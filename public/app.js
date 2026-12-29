@@ -27,12 +27,13 @@
 
   // ---------- 2. 畫面填入 ----------
   document.title = shownName ? "儲存聯絡人｜" + shownName : "儲存聯絡人";
-  // 姓名的分隔線與中文部分另外標記，樣式在 card.css
+  // 姓名的分隔線、中文、英文分開標記，樣式在 card.css
   shownName.split(/([｜|])/).forEach(function (part) {
     if (!part) return;
     var el = document.createElement("span");
     if (/^[｜|]$/.test(part)) el.className = "sep";
     else if (/[\u4e00-\u9fff]/.test(part)) el.className = "zh";
+    else el.className = "latin";
     el.textContent = part;
     $("name").appendChild(el);
   });

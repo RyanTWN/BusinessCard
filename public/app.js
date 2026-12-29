@@ -107,16 +107,11 @@
   footer.push("© " + new Date().getFullYear() + " " + (C.company || fullName || ""));
   $("footer").innerHTML = footer.map(escapeHtml).join("<br>");
 
-  // ---------- 3. 頭像（同時縮小成 vCard 用的 base64） ----------
+  // ---------- 3. 聯絡人照片（縮小成 vCard 用的 base64） ----------
   var photoB64 = "";
-  var avatarEl = $("avatar");
-  avatarEl.textContent = (C.firstName || fullName || "?").charAt(0);
-
   if (C.avatar) {
     var img = new Image();
     img.onload = function () {
-      avatarEl.style.backgroundImage = "url('" + C.avatar + "')";
-      avatarEl.textContent = "";
       try {
         var size = 256;
         var canvas = document.createElement("canvas");

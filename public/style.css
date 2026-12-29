@@ -76,16 +76,15 @@ body {
 
 h1 { font-size: 26px; margin: 0; letter-spacing: 0.02em; }
 .en { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
-.title { margin: 6px 0 0; font-weight: 400; color: var(--text); font-size: min(20px, 5.5vw); line-height: 1.5; letter-spacing: 0.02em; }
-.title em { font-style: normal; font-size: 1.45em; line-height: 1; color: var(--accent); }
-.title .sep { margin: 0 0.1em; opacity: 0.4; }
+.title { margin: 12px 0 0; font-weight: 600; color: var(--accent); font-size: 17px; letter-spacing: 0.04em; }
+.title .sep { margin: 0 0.6em; opacity: 0.5; font-weight: 400; }
 .tagline { margin: 6px 0 0; color: var(--muted); font-size: 14px; text-wrap: balance; }
 #company {
-  margin-top: 12px;
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--text);
+  margin-top: 4px;
+  font-size: 16px;            /* 比標語 17px 小一級 */
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #B7791F;             /* 琥珀色（米白底加深） */
 }
 .nowrap { white-space: nowrap; }
 .en:empty, .title:empty, .tagline:empty { display: none; }

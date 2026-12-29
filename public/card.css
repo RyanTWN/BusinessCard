@@ -1,0 +1,136 @@
+/* 名片首頁樣式：與官網 irait.win 首頁同一套配色（子頁仍使用 style.css） */
+:root {
+  --bg: #192737;              /* 官網深藍 */
+  --text: #F3ECE6;
+  --ivory: #EADED7;           /* LOGO 淺色 */
+  --muted: rgba(234, 222, 215, 0.76);
+  --line: rgba(234, 222, 215, 0.28);
+  --accent: #FF7A2A;          /* 官網標題橘 */
+  --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --serif: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--bg); color-scheme: dark; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: var(--serif);
+  display: flex;
+  justify-content: center;
+  padding: 0 24px calc(24px + env(safe-area-inset-bottom));
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 背景：官網首頁主視覺，用固定圖層避免捲動時跳動 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  height: 100lvh;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(25, 39, 55, 0.50) 0%, rgba(25, 39, 55, 0.62) 45%, rgba(25, 39, 55, 0.80) 100%),
+    url("assets/hero.webp") 78% 50% / cover no-repeat,
+    var(--bg);
+}
+
+.card { width: 100%; max-width: 420px; padding-top: calc(44px + env(safe-area-inset-top)); text-align: center; }
+
+.notice {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.6;
+  background: rgba(25, 39, 55, 0.82);
+  border: 1px solid var(--accent);
+  padding: 12px 14px;
+  margin-bottom: 28px;
+}
+.notice[hidden] { display: none; }
+
+.logo { display: block; width: min(230px, 66vw); height: auto; margin: 0 auto; }
+.brand { margin: 14px 0 0; font-family: var(--sans); font-size: 15px; font-weight: 700; letter-spacing: 0.3em; text-indent: 0.3em; }
+
+h1 { margin: 40px 0 0; font-family: var(--sans); font-size: 28px; font-weight: 500; letter-spacing: 0.1em; text-indent: 0.1em; }
+.en { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+.title { margin: 8px 0 0; font-family: var(--sans); font-weight: 300; font-size: min(21px, 5.5vw); line-height: 1.5; letter-spacing: 0.02em; text-shadow: 0 1px 12px rgba(25, 39, 55, 0.6); }
+.title em { font-style: normal; font-size: 1.5em; line-height: 1; color: var(--accent); }
+.title .sep { margin: 0 0.1em; opacity: 0.5; }
+.tagline { margin: 6px 0 0; color: var(--muted); font-size: 14px; text-wrap: balance; }
+.nowrap { white-space: nowrap; }
+.en:empty, .title:empty, .tagline:empty, .brand:empty { display: none; }
+
+.tags { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; font-size: 13px; line-height: 1.6; }
+.tags li { padding: 4px 0; color: var(--ivory); }
+.tags li.link { padding: 0; }
+.tags li.link a { display: block; padding: 4px 0; color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; }
+
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 32px;
+  padding: 16px;
+  border: 0;
+  border-radius: 2px;
+  font-family: var(--sans);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #192737;
+  background: var(--accent);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.cta svg { width: 18px; height: 18px; }
+.cta:active { background: #F45D40; }
+a:focus-visible, .cta:focus-visible { outline: 2px solid var(--ivory); outline-offset: 3px; }
+
+.hint { margin: 12px 0 0; font-size: 12px; color: var(--muted); line-height: 1.7; }
+
+/* 聯絡方式：官網四階段列表的細線樣式 */
+.contacts { list-style: none; padding: 0; margin: 28px 0 0; border-top: 1px solid var(--line); text-align: left; }
+.contacts li { border-bottom: 1px solid var(--line); }
+.contacts a { display: flex; align-items: baseline; gap: 16px; padding: 14px 2px; color: var(--text); text-decoration: none; font-size: 16px; word-break: break-all; }
+.contacts a:hover, .contacts a:active { color: var(--accent); }
+.contacts .label { flex: none; width: 48px; color: var(--accent); font-size: 13px; }
+
+.back { display: inline-block; margin-top: 20px; color: var(--accent); font-size: 14px; text-decoration: none; }
+.back[hidden] { display: none; }
+
+footer { margin-top: 24px; font-size: 11px; color: var(--muted); line-height: 1.7; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 20px);
+  background: var(--ivory);
+  color: #192737;
+  font-size: 14px;
+  padding: 10px 18px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  max-width: calc(100% - 32px);
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* 手機：人像縮小並靠右下，頭部避開 LOGO 與姓名；上緣漸層接回底色 */
+@media (max-aspect-ratio: 4/5) {
+  body::before {
+    background:
+      linear-gradient(180deg, rgba(25, 39, 55, 0.45) 0%, rgba(25, 39, 55, 0.60) 45%, rgba(25, 39, 55, 0.80) 100%),
+      linear-gradient(180deg, var(--bg) 16%, rgba(25, 39, 55, 0) 34%),
+      url("assets/hero.webp") 66% 100% / auto 84% no-repeat,
+      var(--bg);
+  }
+}

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>儲存聯絡人</title>
   <meta name="description" content="一鍵把聯絡資訊存進手機通訊錄">
-  <meta name="theme-color" content="#F5EFE3">
+  <meta name="theme-color" content="#192737">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="儲存我的聯絡資訊">
   <meta property="og:description" content="一鍵存入手機通訊錄">
@@ -13,7 +13,12 @@
   <meta property="og:image" content="https://card.irait.win/assets/logo.png">
   <link rel="icon" href="assets/logo.png">
   <link rel="apple-touch-icon" href="assets/logo.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="preload" as="image" href="assets/hero.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- media=print → all：字體載入慢時不擋住畫面 -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300..700&family=Noto+Serif+TC:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="card.css">
 </head>
 <body>
   <main class="card">
@@ -22,19 +27,19 @@
       <span id="inapp-text">App 內建瀏覽器可能無法儲存聯絡人。請點右上角「⋯」，選擇「在瀏覽器中開啟」。</span>
     </div>
 
-    <div class="avatar-wrap">
-      <div class="avatar" id="avatar" aria-hidden="true"></div>
-    </div>
+    <!-- IRAIT 橫式 LOGO（與官網同一份向量圖） -->
+    <svg class="logo" viewBox="133 108 1808 435" role="img" aria-label="IRAIT"><g fill="#F45D40"><circle cx="410" cy="216" r="108"/><path fill="#EADED7" d="M139 521l68-116q15-29 49-29h121q78 0 126-96 17-30 31 6 28 65 2 132-32 86-120 86-45 0-79-40l-42 70q-4 8-17 8H146q-18 0-7-21Z"/><rect x="627" y="189" width="104" height="354" rx="19"/><path fill-rule="evenodd" d="M772 189h284q24 0 24 24v183q0 25-24 25h-55l72 89q12 30-14 33h-70q-14 0-23-12l-83-106h-38v96q0 22-22 22h-52q-22 0-22-22V212q0-23 23-23Zm72 76v78h150v-78Z"/><path d="M1121 189h309q24 0 24 23v309q0 22-22 22h-53q-22 0-22-22V280q0-15-15-15h-140q-15 0-15 15v241q0 22-22 22h-46q-22 0-22-22V212q0-23 24-23Z"/><circle cx="1275" cy="397" r="55" fill="#EADED7"/><rect x="1471" y="189" width="105" height="354" rx="20"/><path d="M1611 189h301q23 0 23 21v36q0 21-23 21h-97v254q0 22-22 22h-63q-23 0-23-22V267h-97q-22 0-22-22v-35q0-21 23-21Z"/></g></svg>
+    <p class="brand" id="company"></p>
 
     <h1 id="name"></h1>
     <p class="en" id="en"></p>
-    <p class="tagline" id="company"></p>
     <p class="title" id="title"></p>
     <p class="tagline" id="tagline"></p>
     <ul class="tags" id="tags"></ul>
 
     <button class="cta" id="save" type="button">
-      <span aria-hidden="true">📇</span> 儲存到通訊錄
+      儲存到通訊錄
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7.5l4 4 4-4M2.5 14h11" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
     </button>
     <p class="hint" id="hint">iPhone：在跳出的畫面點「建立新聯絡人」<br>Android：開啟下載的檔案即可匯入</p>
 

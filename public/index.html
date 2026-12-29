@@ -43,10 +43,10 @@
     </button>
     <div class="save-row">
       <p class="hint" id="hint">iPhone：在跳出的畫面點「建立新聯絡人」<br>Android：開啟下載的檔案即可匯入</p>
-      <a class="save-image" id="save-image" href="assets/irait-card.jpg" download="IRAIT-card.jpg" aria-label="把名片存成圖片">
+      <button class="save-image" id="save-image" type="button" aria-label="把名片存成圖片">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11V5.5A1.5 1.5 0 0 0 18.5 4h-13A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20H12M4 16l4.5-4.5L13 16M18 14v7M15 18l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="14.5" cy="8.5" r="1.5" fill="currentColor"/></svg>
         <span>存圖片</span>
-      </a>
+      </button>
     </div>
 
     <ul class="contacts" id="contacts"></ul>
@@ -59,6 +59,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="config.js"></script>
+  <script src="card-image.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

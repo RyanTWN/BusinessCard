@@ -4,3 +4,4 @@ exclude:
   - "LINKGOODS-素材包.md"
   - README.md
   - wrangler.jsonc
+  - src

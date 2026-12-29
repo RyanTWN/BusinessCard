@@ -1,6 +1,6 @@
 # IRAIT Advisory 數位名片
 
-網址：**https://card.irait.win/**
+網址：**https://maxie.irait.win/**
 
 - 純前端，不需要後端或資料庫，部署在 Cloudflare Pages（免費）
 - 所有個人資料集中在 `public/config.js`
@@ -38,11 +38,12 @@ README.md               本說明（不會發布）
 2. 選擇 repo `RyanTWN/BusinessCard`
 3. 建置設定：
    - Production branch：目前程式碼所在的分支
+   - （現已改用 Workers，自訂網域寫在 wrangler.jsonc 的 routes）
    - Framework preset：**None**
    - Build command：**留空**
    - Build output directory：`public`
 4. **Save and Deploy**
-5. 專案 → **Custom domains** → **Set up a custom domain** → 輸入 `card.irait.win`
+5. 專案 → **Custom domains** → **Set up a custom domain** → 輸入 `maxie.irait.win`（舊網址 card.irait.win 也要保留，會自動轉到新網址）
 
 之後每次推送到 Production branch，Cloudflare 都會自動重新發布。
 
@@ -50,10 +51,10 @@ README.md               本說明（不會發布）
 
 | 用途 | 網址 |
 |---|---|
-| 名片頁 | `https://card.irait.win/` |
-| NFC／QR Code（打開直接存聯絡人） | `https://card.irait.win/?download=1` |
-| 五感藍圖 | `https://card.irait.win/blueprint/` |
-| 恆產基業 | `https://card.irait.win/heritage/` |
+| 名片頁 | `https://maxie.irait.win/` |
+| NFC／QR Code（打開直接存聯絡人） | `https://maxie.irait.win/?download=1` |
+| 五感藍圖 | `https://maxie.irait.win/blueprint/` |
+| 恆產基業 | `https://maxie.irait.win/heritage/` |
 
 ## 4. 本機預覽（選用）
 

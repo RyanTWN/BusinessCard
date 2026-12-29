@@ -115,6 +115,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ivory); outline
 .contacts .label { flex: none; width: 60px; color: var(--accent); font-size: 13px; font-weight: 500; letter-spacing: 0.08em; }
 .contacts .value { font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
 
+.qr { display: none; }
+
 .back { display: inline-block; margin-top: 20px; color: var(--accent); font-size: 14px; text-decoration: none; }
 .back[hidden] { display: none; }
 
@@ -154,4 +156,7 @@ footer { margin-top: 24px; font-size: 10.5px; font-weight: 400; letter-spacing: 
 .card-shot .cta, .card-shot .save-row, .card-shot .notice, .card-shot .back { display: none; }
 .card-shot .logo { width: 230px; }
 .card-shot .tags { font-size: 13px; }
-.card-shot .contacts { margin-top: 36px; }
+.card-shot .contact-row { display: flex; align-items: flex-end; gap: 14px; margin-top: 36px; }
+.card-shot .contacts { flex: 1; min-width: 0; margin-top: 0; }
+.card-shot .contacts a { word-break: normal; }
+.card-shot .qr { display: block; flex: none; width: 111px; height: 111px; } /* 37 格 × 3px，輸出時每格剛好是整數像素 */
